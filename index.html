@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <!-- Chat assistant: the deployed chat-worker address, for example https://alexy-chat.NAME.workers.dev/chat.
      Empty = no chat bubble. Add the same origin to connect-src in the policy above. -->
 <meta name="chat-endpoint" content="">
@@ -28,12 +28,56 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExerciseGym","name":"ALEXY Team Muay Thai","url":"https://mourtou.github.io/alexy-team-muay-thai/","image":"https://mourtou.github.io/alexy-team-muay-thai/img/fighter-ring.jpg","telephone":"+35796539444","email":"muaythai2000@mail.ru","address":{"@type":"PostalAddress","streetAddress":"Pouliou kai Kapota Avenue 18","postalCode":"1035","addressLocality":"Nicosia","addressCountry":"CY"},"sameAs":["https://www.facebook.com/ALEXYmuaythai/"],"sport":["Muay Thai","K1","Kickboxing"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Friday"],"opens":"09:00","closes":"10:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Friday"],"opens":"16:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Thursday"],"opens":"17:00","closes":"21:00"}]}
 </script>
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="img/fighter-ring.jpg" imagesrcset="img/fighter-ring-900.jpg 900w, img/fighter-ring.jpg 1440w" imagesizes="(max-width:980px) 100vw, 60vw">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="js/intro.js"></script>
 <style>
+/* Anton latin-ext */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/anton-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Anton latin */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/anton-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Inter greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/inter-greek.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* Inter latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Inter latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(fonts/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
   :root{
     --bg:#0a0909;
     --bg-2:#121010;
@@ -55,7 +99,6 @@
   html{scroll-behavior:smooth;scroll-padding-top:80px}
   body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   /* fine film grain over everything */
-  body::after{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   body.menu-open{overflow:hidden}
   ::selection{background:var(--red);color:#fff}
   html{scrollbar-color:#3a3131 var(--bg);scrollbar-width:thin}
@@ -75,7 +118,6 @@
   .red{color:var(--red)}
   .lead{color:var(--muted);font-size:1.08rem;line-height:1.7;max-width:560px}
   .lead a{color:var(--gold)}
-  .bg-word{position:absolute;top:56px;right:-1vw;z-index:0;font-family:Anton,sans-serif;font-size:clamp(7rem,19vw,17rem);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none;user-select:none;white-space:nowrap}
 
   /* BUTTONS */
   .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:999px;font-family:inherit;font-weight:700;font-size:.95rem;letter-spacing:.3px;cursor:pointer;border:2px solid transparent;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s,box-shadow .25s}
@@ -156,10 +198,6 @@
   .marquee-track span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px #fff}
   .marquee-track span::after{content:"✦";color:var(--gold);-webkit-text-stroke:0;font-size:1.1rem}
   @keyframes scroll{to{transform:translateX(-50%)}}
-  .marquee.alt{background:var(--bg-2);padding:14px 0;box-shadow:inset 0 -1px 0 var(--line)}
-  .marquee.alt .marquee-track{animation-direction:reverse;animation-duration:46s}
-  .marquee.alt .marquee-track span{font-size:1.45rem;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.32)}
-  .marquee.alt .marquee-track span::after{color:var(--red)}
 
   /* ABOUT */
   .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
@@ -622,6 +660,11 @@
     .foot ul{gap:2px}
     .foot li a{display:inline-block;padding:9px 0}
   }
+
+  /* privacy note under the trial form */
+  .form-privacy{margin-top:12px;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.5}
+  .form-privacy a{color:var(--soft);text-decoration:underline}
+  .copy .legal{display:flex;flex-wrap:wrap;gap:6px 22px}
 </style>
 <noscript><style>.reveal{opacity:1}</style></noscript>
 </head>
@@ -684,16 +727,8 @@
     <span>No Excuses</span><span>No Shortcuts</span><span>Discipline</span><span>Sweat</span><span>Respect</span><span>Results</span><span>Muay Thai</span><span>K1</span><span>Kickboxing</span><span>Nicosia</span>
   </div>
 </div>
-<div class="marquee alt" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Kids from 5</span><span>Adults</span><span>Fighters</span><span>Pad work</span><span>Sparring</span><span>Clinch</span><span>Conditioning</span><span>King of Kings</span><span>First class free</span><span>ALEXY Team</span>
-    <span>Kids from 5</span><span>Adults</span><span>Fighters</span><span>Pad work</span><span>Sparring</span><span>Clinch</span><span>Conditioning</span><span>King of Kings</span><span>First class free</span><span>ALEXY Team</span>
-  </div>
-</div>
-
 <!-- ABOUT -->
 <section id="about" class="clip">
-  <span class="bg-word" aria-hidden="true">Respect</span>
   <div class="wrap about-grid">
     <div class="about-text reveal">
       <span class="eyebrow">About the gym</span>
@@ -722,7 +757,6 @@
 
 <!-- PROGRAMS -->
 <section id="programs" class="clip">
-  <span class="bg-word" aria-hidden="true">Train</span>
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
@@ -842,7 +876,6 @@
 
 <!-- NEWS (filled in by js/news.js; hidden while there is no current news) -->
 <section id="news" class="clip" hidden>
-  <span class="bg-word" aria-hidden="true">News</span>
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
@@ -924,7 +957,6 @@
 
 <!-- GALLERY -->
 <section id="gallery" class="clip">
-  <span class="bg-word" aria-hidden="true">Fight</span>
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
@@ -989,7 +1021,6 @@
 
 <!-- CONTACT -->
 <section id="contact" class="clip">
-  <span class="bg-word" aria-hidden="true">Nicosia</span>
   <div class="wrap contact-grid">
     <div class="reveal">
       <span class="eyebrow">Contact</span>
@@ -1025,6 +1056,7 @@
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <button class="btn btn-red" type="submit">Send request</button>
         <p class="form-alt">Prefer WhatsApp? <a href="https://wa.me/35796539444" target="_blank" rel="noopener">Message us directly →</a></p>
+        <p class="form-privacy">We use these details only to reply about your trial. This form is delivered by FormSubmit. Read our <a href="privacy.html">privacy policy</a>.</p>
         <div class="form-ok" id="form-ok">Thanks! We'll be in touch shortly to book your free class.</div>
       </form>
       <div class="map">
@@ -1051,7 +1083,7 @@
       <div><h4>Gym</h4><ul><li><a href="#about">About</a></li><li><a href="#coach">Coaches</a></li><li hidden><a href="#news">News</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#pricing">Membership</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Visit</h4><ul><li>Pouliou &amp; Kapota Ave 18, 1035 Nicosia, Cyprus</li><li><a href="tel:+35796539444">+357 96 539444</a></li><li><a href="mailto:muaythai2000@mail.ru">muaythai2000@mail.ru</a></li></ul></div>
     </div>
-    <div class="copy"><span>© <span id="yr"></span> ALEXY Team Muay Thai, Nicosia. All rights reserved.</span><a href="#home">Back to top ↑</a></div>
+    <div class="copy"><span>© <span id="yr"></span> ALEXY Team Muay Thai, Nicosia. All rights reserved.</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="#home">Back to top ↑</a></span></div>
   </div>
   <div class="foot-mark" aria-hidden="true">ALEXY TEAM</div>
 </footer>

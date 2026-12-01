@@ -1,0 +1,8 @@
+Fonts in this folder
+
+Anton  - Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont)
+Inter  - Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+Both are licensed under the SIL Open Font License, Version 1.1.
+The full licence text is at https://openfontlicense.org/open-font-license-official-text/
+Downloaded from Google Fonts (fonts.gstatic.com) as woff2, Latin and Latin Extended (Anton, Inter) and Greek (Inter).
