@@ -1,0 +1,1 @@
+try{if(!sessionStorage.getItem("introSeen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro");sessionStorage.setItem("introSeen","1")}}catch(e){}
